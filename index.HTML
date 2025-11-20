@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InstaClone - Share Your Moments</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        :root {
+            --primary-color: #405DE6;
+            --secondary-color: #5851DB;
+            --accent-color: #833AB4;
+            --danger-color: #ED4956;
+            --text-primary: #262626;
+            --text-secondary: #8e8e8e;
+            --border-color: #dbdbdb;
+            --bg-color: #fafafa;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+        }
+
+        .container {
+            max-width: 935px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: white;
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 60px;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 600;
+            background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .search-bar {
+            width: 215px;
+            padding: 7px 15px;
+            background-color: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: 3px;
+            font-size: 14px;
+        }
+
+        .nav-icons {
+            display: flex;
+            gap: 22px;
+        }
+
+        .nav-icons i {
+            font-size: 22px;
+            cursor: pointer;
+        }
+
+        /* Main Content */
+        .main-content {
+            display: flex;
+            margin-top: 30px;
+            gap: 30px;
+        }
+
+        /* Stories Section */
+        .stories-container {
+            background-color: white;
+            border: 1px solid var(--border-color);
+            border-radius: 3px;
+            padding: 16px 0;
+            margin-bottom: 24px;
+            overflow-x: auto;
+            white-space: nowrap;
+        }
+
+        .story {
+            display: inline-block;
+            text-align: center;
+            margin: 0 10px;
+            width: 66px;
+        }
+
+        .story-avatar {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            padding: 2px;
+            background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+        }
+
+        .story-username {
+            font-size: 12px;
+            margin-top: 5px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            width: 66px;
+        }
+
+        /* Posts Section */
+        .posts-container {
+            flex: 1;
+        }
+
+        .post {
+            background-color: white;
+            border: 1px solid var(--border-color);
+            border-radius: 3px;
+            margin-bottom: 24px;
+        }
+
+        .post-header {
+            display: flex;
+            align-items: center;
+            padding: 14px 16px;
+        }
+
+        .post-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            margin-right: 10px;
+        }
+
+        .post-username {
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .post-more {
+            margin-left: auto;
+            cursor: pointer;
+        }
+
+        .post-image {
+            width: 100%;
+            max-height: 600px;
+            object-fit: cover;
+        }
+
+        .post-actions {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 16px;
+        }
+
+        .post-actions-left {
+            display: flex;
+            gap: 16px;
+        }
+
+        .post-actions i {
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .post-likes {
+            font-weight: 600;
+            font-size: 14px;
+            padding: 0 16px;
+            margin-bottom: 8px;
+        }
+
+        .post-caption {
+            padding: 0 16px;
+            margin-bottom: 8px;
+        }
+
+        .post-caption-username {
+            font-weight: 600;
+            margin-right: 5px;
+        }
+
+        .post-comments {
+            padding: 0 16px;
+            color: var(--text-secondary);
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .post-time {
+            padding: 0 16px 10px;
+            color: var(--text-secondary);
+            font-size: 10px;
+            text-transform: uppercase;
+        }
+
+        .add-comment {
+            display: flex;
+            border-top: 1px solid var(--border-color);
+            padding: 10px 16px;
+        }
+
+        .comment-input {
+            flex: 1;
+            border: none;
+            outline: none;
+            font-size: 14px;
+        }
+
+        .post-comment-btn {
+            color: var(--primary-color);
+            font-weight: 600;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 320px;
+            position: sticky;
+            top: 80px;
+            height: fit-content;
+        }
+
+        .profile-summary {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .profile-avatar {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            margin-right: 15px;
+        }
+
+        .profile-info {
+            flex: 1;
+        }
+
+        .profile-username {
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .profile-name {
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        .switch-btn {
+            color: var(--primary-color);
+            font-weight: 600;
+            font-size: 12px;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        .suggestions {
+            background-color: white;
+            border: 1px solid var(--border-color);
+            border-radius: 3px;
+            padding: 16px;
+        }
+
+        .suggestions-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+
+        .suggestions-title {
+            color: var(--text-secondary);
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .see-all {
+            font-size: 12px;
+            font-weight: 600;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        .suggestion {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .suggestion-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            margin-right: 10px;
+        }
+
+        .suggestion-info {
+            flex: 1;
+        }
+
+        .suggestion-username {
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .suggestion-text {
+            color: var(--text-secondary);
+            font-size: 12px;
+        }
+
+        .follow-btn {
+            color: var(--primary-color);
+            font-weight: 600;
+            font-size: 12px;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        .footer-links {
+            margin-top: 25px;
+            font-size: 11px;
+            color: var(--text-secondary);
+        }
+
+        .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            margin-right: 8px;
+        }
+
+        .copyright {
+            margin-top: 15px;
+            font-size: 11px;
+            color: var(--text-secondary);
+        }
+
+        /* Authentication Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.65);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: white;
+            border-radius: 12px;
+            width: 350px;
+            padding: 30px 40px;
+            text-align: center;
+        }
+
+        .modal-logo {
+            font-size: 40px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .modal-title {
+            font-size: 16px;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 10px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 9px 8px;
+            background-color: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: 3px;
+            font-size: 12px;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 7px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-weight: 600;
+            margin-top: 10px;
+            cursor: pointer;
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            margin: 20px 0;
+            color: var(--text-secondary);
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .divider::before, .divider::after {
+            content: "";
+            flex: 1;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .divider::before {
+            margin-right: 10px;
+        }
+
+        .divider::after {
+            margin-left: 10px;
+        }
+
+        .facebook-login {
+            color: #385185;
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 20px;
+            cursor: pointer;
+        }
+
+        .facebook-login i {
+            margin-right: 8px;
+        }
+
+        .forgot-password {
+            color: var(--primary-color);
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .signup-link {
+            margin-top: 20px;
+            padding: 20px;
+            background-color: white;
+            border: 1px solid var(--border-color);
+            border-radius: 3px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .signup-link a {
+            color: var(--primary-color);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1000px) {
+            .sidebar {
+                display: none;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .search-bar {
+                display: none;
+            }
+            
+            .main-content {
+                margin-top: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">InstaClone</div>
+                <input type="text" class="search-bar" placeholder="Search">
+                <div class="nav-icons">
+                    <i class="fas fa-home"></i>
+                    <i class="fab fa-facebook-messenger"></i>
+                    <i class="far fa-plus-square"></i>
+                    <i class="far fa-compass"></i>
+                    <i class="far fa-heart"></i>
+                    <div class="user-avatar">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="User" class="post-avatar">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="main-content">
+            <!-- Posts Section -->
+            <div class="posts-container">
+                <!-- Stories -->
+                <div class="stories-container">
+                    <div class="story">
+                        <div class="story-avatar">
+                            <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="User" class="story-avatar">
+                        </div>
+                        <div class="story-username">sarah_j</div>
+                    </div>
+                    <div class="story">
+                        <div class="story-avatar">
+                            <img src="https://randomuser.me/api/portraits/men/22.jpg" alt="User" class="story-avatar">
+                        </div>
+                        <div class="story-username">mike_t</div>
+                    </div>
+                    <div class="story">
+                        <div class="story-avatar">
+                            <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="User" class="story-avatar">
+                        </div>
+                        <div class="story-username">jessica_w</div>
+                    </div>
+                    <div class="story">
+                        <div class="story-avatar">
+                            <img src="https://randomuser.me/api/portraits/men/75.jpg" alt="User" class="story-avatar">
+                        </div>
+                        <div class="story-username">david_l</div>
+                    </div>
+                    <div class="story">
+                        <div class="story-avatar">
+                            <img src="https://randomuser.me/api/portraits/women/33.jpg" alt="User" class="story-avatar">
+                        </div>
+                        <div class="story-username">emma_r</div>
+                    </div>
+                </div>
+
+                <!-- Posts -->
+                <div class="post">
+                    <div class="post-header">
+                        <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="User" class="post-avatar">
+                        <div class="post-username">sarah_j</div>
+                        <div class="post-more">
+                            <i class="fas fa-ellipsis-h"></i>
+                        </div>
+                    </div>
+                    <img src="https://images.unsplash.com/photo-1682687980961-78fa83781450?ixlib=rb-4.0.3&ixid=M3wxMjA3fDF8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1074&q=80" alt="Post" class="post-image">
+                    <div class="post-actions">
+                        <div class="post-actions-left">
+                            <i class="far fa-heart"></i>
+                            <i class="far fa-comment"></i>
+                            <i class="far fa-paper-plane"></i>
+                        </div>
+                        <i class="far fa-bookmark"></i>
+                    </div>
+                    <div class="post-likes">1,234 likes</div>
+                    <div class="post-caption">
+                        <span class="post-caption-username">sarah_j</span>
+                        Beautiful sunset at the beach today! #sunset #beach #vacation
+                    </div>
+                    <div class="post-comments">View all 42 comments</div>
+                    <div class="post-time">2 hours ago</div>
+                    <div class="add-comment">
+                        <input type="text" class="comment-input" placeholder="Add a comment...">
+                        <button class="post-comment-btn">Post</button>
+                    </div>
+                </div>
+
+                <div class="post">
+                    <div class="post-header">
+                        <img src="https://randomuser.me/api/portraits/men/22.jpg" alt="User" class="post-avatar">
+                        <div class="post-username">mike_t</div>
+                        <div class="post-more">
+                            <i class="fas fa-ellipsis-h"></i>
+                        </div>
+                    </div>
+                    <img src="https://images.unsplash.com/photo-1682695794947-17061dc284dd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDF8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Post" class="post-image">
+                    <div class="post-actions">
+                        <div class="post-actions-left">
+                            <i class="far fa-heart"></i>
+                            <i class="far fa-comment"></i>
+                            <i class="far fa-paper-plane"></i>
+                        </div>
+                        <i class="far fa-bookmark"></i>
+                    </div>
+                    <div class="post-likes">892 likes</div>
+                    <div class="post-caption">
+                        <span class="post-caption-username">mike_t</span>
+                        Coffee and code - the perfect morning routine ☕️ #programming #developer #coffee
+                    </div>
+                    <div class="post-comments">View all 18 comments</div>
+                    <div class="post-time">5 hours ago</div>
+                    <div class="add-comment">
+                        <input type="text" class="comment-input" placeholder="Add a comment...">
+                        <button class="post-comment-btn">Post</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <div class="sidebar">
+                <div class="profile-summary">
+                    <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="User" class="profile-avatar">
+                    <div class="profile-info">
+                        <div class="profile-username">john_doe</div>
+                        <div class="profile-name">John Doe</div>
+                    </div>
+                    <button class="switch-btn">Switch</button>
+                </div>
+
+                <div class="suggestions">
+                    <div class="suggestions-header">
+                        <div class="suggestions-title">Suggestions For You</div>
+                        <button class="see-all">See All</button>
+                    </div>
+
+                    <div class="suggestion">
+                        <img src="https://randomuser.me/api/portraits/women/33.jpg" alt="User" class="suggestion-avatar">
+                        <div class="suggestion-info">
+                            <div class="suggestion-username">emma_r</div>
+                            <div class="suggestion-text">Followed by jessica_w + 3 more</div>
+                        </div>
+                        <button class="follow-btn">Follow</button>
+                    </div>
+
+                    <div class="suggestion">
+                        <img src="https://randomuser.me/api/portraits/men/75.jpg" alt="User" class="suggestion-avatar">
+                        <div class="suggestion-info">
+                            <div class="suggestion-username">david_l</div>
+                            <div class="suggestion-text">New to Instagram</div>
+                        </div>
+                        <button class="follow-btn">Follow</button>
+                    </div>
+
+                    <div class="suggestion">
+                        <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="User" class="suggestion-avatar">
+                        <div class="suggestion-info">
+                            <div class="suggestion-username">jessica_w</div>
+                            <div class="suggestion-text">Followed by sarah_j + 7 more</div>
+                        </div>
+                        <button class="follow-btn">Follow</button>
+                    </div>
+                </div>
+
+                <div class="footer-links">
+                    <a href="#">About</a>
+                    <a href="#">Help</a>
+                    <a href="#">Press</a>
+                    <a href="#">API</a>
+                    <a href="#">Jobs</a>
+                    <a href="#">Privacy</a>
+                    <a href="#">Terms</a>
+                    <a href="#">Locations</a>
+                    <a href="#">Language</a>
+                </div>
+
+                <div class="copyright">
+                    © 2023 INSTACLONE
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <div class="modal-logo">InstaClone</div>
+            <div class="modal-title">Sign up to see photos and videos from your friends.</div>
+            
+            <form id="loginForm">
+                <div class="form-group">
+                    <input type="text" class="form-input" placeholder="Phone number, username, or email" required>
+                </div>
+                <div class="form-group">
+                    <input type="password" class="form-input" placeholder="Password" required>
+                </div>
+                <button type="submit" class="login-btn">Log In</button>
+            </form>
+            
+            <div class="divider">OR</div>
+            
+            <div class="facebook-login">
+                <i class="fab fa-facebook-square"></i> Log in with Facebook
+            </div>
+            
+            <div class="forgot-password">Forgot password?</div>
+        </div>
+        
+        <div class="signup-link">
+            Don't have an account? <a href="#">Sign up</a>
+        </div>
+    </div>
+
+    <script>
+        // Simple JavaScript for basic interactions
+        document.addEventListener('DOMContentLoaded', function() {
+            // Like button functionality
+            const likeButtons = document.querySelectorAll('.fa-heart');
+            likeButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    if (this.classList.contains('far')) {
+                        this.classList.remove('far');
+                        this.classList.add('fas');
+                        this.style.color = 'var(--danger-color)';
+                    } else {
+                        this.classList.remove('fas');
+                        this.classList.add('far');
+                        this.style.color = '';
+                    }
+                });
+            });
+
+            // Bookmark functionality
+            const bookmarkButtons = document.querySelectorAll('.fa-bookmark');
+            bookmarkButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    if (this.classList.contains('far')) {
+                        this.classList.remove('far');
+                        this.classList.add('fas');
+                    } else {
+                        this.classList.remove('fas');
+                        this.classList.add('far');
+                    }
+                });
+            });
+
+            // Comment posting
+            const commentButtons = document.querySelectorAll('.post-comment-btn');
+            commentButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const commentInput = this.previousElementSibling;
+                    if (commentInput.value.trim() !== '') {
+                        // In a real app, this would send the comment to the server
+                        alert('Comment posted: ' + commentInput.value);
+                        commentInput.value = '';
+                    }
+                });
+            });
+
+            // Follow buttons
+            const followButtons = document.querySelectorAll('.follow-btn');
+            followButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    if (this.textContent === 'Follow') {
+                        this.textContent = 'Following';
+                        this.style.color = 'var(--text-primary)';
+                    } else {
+                        this.textContent = 'Follow';
+                        this.style.color = 'var(--primary-color)';
+                    }
+                });
+            });
+
+            // Show login modal (for demo purposes)
+            setTimeout(() => {
+                document.getElementById('loginModal').style.display = 'flex';
+            }, 1000);
+
+            // Close modal when clicking outside
+            window.addEventListener('click', function(event) {
+                const modal = document.getElementById('loginModal');
+                if (event.target === modal) {
+                    modal.style.display = 'none';
+                }
+            });
+
+            // Login form submission
+            document.getElementById('loginForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('Login functionality would be implemented with a backend');
+                document.getElementById('loginModal').style.display = 'none';
+            });
+        });
+    </script>
+</body>
+</html>
